@@ -11,46 +11,40 @@ export function TopBar({ title }: TopBarProps) {
 
   return (
     <header
-      className="h-16 flex items-center justify-between px-6 border-b flex-shrink-0"
+      className="h-14 flex items-center justify-between px-6 flex-shrink-0"
       style={{
-        background: 'rgba(250, 251, 248, 0.85)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderColor: 'rgba(0, 40, 20, 0.07)',
+        background: 'rgba(255, 255, 255, 0.4)',
+        backdropFilter: 'blur(16px) saturate(120%)',
+        WebkitBackdropFilter: 'blur(16px) saturate(120%)',
+        borderBottom: '1px solid rgba(180, 160, 120, 0.12)',
+        boxShadow: '0 1px 3px rgba(120, 100, 60, 0.03)',
       }}
     >
-      {/* Left: Page title */}
-      <h1
-        className="text-lg font-semibold"
-        style={{ color: '#1A2E23' }}
-      >
+      {/* Page title */}
+      <h1 className="text-base font-semibold" style={{ color: '#2C2418' }}>
         {title}
       </h1>
 
-      {/* Center: Search */}
+      {/* Search */}
       <div className="flex-1 max-w-md mx-8">
         <div
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
-          style={{
-            background: 'rgba(255, 255, 255, 0.7)',
-            border: '1px solid rgba(0, 40, 20, 0.08)',
-          }}
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl glass-input"
         >
-          <Search size={16} style={{ color: '#8A9B90' }} />
+          <Search size={15} style={{ color: '#9B8E7E' }} />
           <input
             type="text"
-            placeholder="Search items, locations, CAS numbers..."
+            placeholder="Search items, CAS numbers, locations..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="flex-1 bg-transparent text-sm outline-none"
-            style={{ color: '#1A2E23' }}
+            style={{ color: '#2C2418' }}
           />
           <kbd
-            className="hidden sm:inline-block text-xs px-1.5 py-0.5 rounded"
+            className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded font-mono"
             style={{
-              background: 'rgba(0, 40, 20, 0.04)',
-              color: '#8A9B90',
-              border: '1px solid rgba(0, 40, 20, 0.08)',
+              background: 'rgba(180, 160, 120, 0.08)',
+              color: '#9B8E7E',
+              border: '1px solid rgba(180, 160, 120, 0.15)',
             }}
           >
             /
@@ -58,25 +52,25 @@ export function TopBar({ title }: TopBarProps) {
         </div>
       </div>
 
-      {/* Right: Notifications + Avatar */}
-      <div className="flex items-center gap-4">
-        {/* Notification bell */}
+      {/* Right */}
+      <div className="flex items-center gap-3">
         <button
-          className="relative p-2 rounded-lg transition-colors"
-          style={{ color: '#5A6E62' }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(45,122,79,0.06)')}
+          className="relative p-2 rounded-xl transition-colors"
+          style={{ color: '#6B5D4F' }}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(184,134,11,0.06)')}
           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
         >
-          <Bell size={20} />
+          <Bell size={18} />
           {notificationCount > 0 && (
             <span
               className="absolute -top-0.5 -right-0.5 flex items-center justify-center font-bold rounded-full"
               style={{
-                background: '#DC2626',
+                background: 'linear-gradient(135deg, #D4A843, #B8860B)',
                 color: 'white',
-                fontSize: '10px',
-                minWidth: '18px',
-                height: '18px',
+                fontSize: '9px',
+                minWidth: '16px',
+                height: '16px',
+                boxShadow: '0 2px 6px rgba(184,134,11,0.3)',
               }}
             >
               {notificationCount}
@@ -84,15 +78,15 @@ export function TopBar({ title }: TopBarProps) {
           )}
         </button>
 
-        {/* User avatar */}
         <button
-          className="w-8 h-8 rounded-full flex items-center justify-center transition-all"
+          className="w-8 h-8 rounded-xl flex items-center justify-center transition-all"
           style={{
-            background: '#2D7A4F',
+            background: 'linear-gradient(135deg, #D4A843, #B8860B)',
             color: '#FFFFFF',
+            boxShadow: '0 2px 8px rgba(184,134,11,0.25)',
           }}
         >
-          <User size={16} />
+          <User size={14} />
         </button>
       </div>
     </header>
