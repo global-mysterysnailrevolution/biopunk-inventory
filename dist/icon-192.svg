@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="32" fill="#FAFBF8"/>
+  <!-- Flask body -->
+  <path d="M72 56 L72 100 L52 136 Q48 144 56 148 L136 148 Q144 144 140 136 L120 100 L120 56 Z"
+        fill="#2D7A4F" opacity="0.15" stroke="#2D7A4F" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Flask neck -->
+  <rect x="72" y="44" width="48" height="16" rx="4" fill="none" stroke="#2D7A4F" stroke-width="4"/>
+  <!-- Liquid in flask -->
+  <path d="M60 126 Q96 118 132 126 L140 136 Q144 144 136 148 L56 148 Q48 144 52 136 Z"
+        fill="#2D7A4F" opacity="0.7"/>
+  <!-- Bubbles -->
+  <circle cx="80" cy="132" r="4" fill="#FAFBF8" opacity="0.8"/>
+  <circle cx="96" cy="128" r="3" fill="#FAFBF8" opacity="0.6"/>
+  <circle cx="112" cy="134" r="5" fill="#FAFBF8" opacity="0.8"/>
+  <!-- Leaf accent on flask -->
+  <path d="M88 80 Q96 64 104 80 Q96 88 88 80 Z" fill="#2D7A4F" opacity="0.5"/>
+  <!-- Brass ring at neck -->
+  <rect x="68" y="52" width="56" height="6" rx="3" fill="#C9A96E"/>
+</svg>

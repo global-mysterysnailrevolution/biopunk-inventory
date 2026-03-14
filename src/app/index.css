@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════
+   BioPunk IMS — Light Solarpunk Glass Design System
+   ═══════════════════════════════════════════════════ */
+
+@theme {
+  /* Canvas (warm off-white with green cast) */
+  --color-canvas: #FAFBF8;
+  --color-surface: #FFFFFF;
+  --color-elevated: #F5F7F2;
+  --color-hover: #EEF2E8;
+  --color-muted: #F0F2ED;
+
+  /* Light Glass */
+  --color-glass-bg: rgba(255, 255, 255, 0.55);
+  --color-glass-border: rgba(0, 40, 20, 0.08);
+  --color-glass-glow: rgba(255, 255, 255, 0.85);
+
+  /* Solarpunk Accents (leaf green) */
+  --color-leaf: #2D7A4F;
+  --color-leaf-light: #4A9B6A;
+  --color-leaf-dark: #1B5E3A;
+  --color-leaf-subtle: #E8F5EC;
+  --color-sage: #7BA68C;
+  --color-amber: #D4A03C;
+  --color-sky: #5BA4CF;
+  --color-terracotta: #C76F4E;
+
+  /* Legacy aliases (keep for components that use var(--color-brass)) */
+  --color-brass: #2D7A4F;
+  --color-brass-light: #4A9B6A;
+  --color-brass-dark: #1B5E3A;
+  --color-brass-accent: #2D7A4F;
+  --color-brass-glow: rgba(45, 122, 79, 0.12);
+  --color-bio: #2D7A4F;
+  --color-bio-light: #4A9B6A;
+  --color-bio-glow: rgba(45, 122, 79, 0.15);
+
+  /* Text (dark green undertone) */
+  --color-primary: #1A2E23;
+  --color-secondary: #5A6E62;
+  --color-tertiary: #8A9B90;
+  --color-inverse: #FFFFFF;
+
+  /* Status */
+  --color-ok: #16A34A;
+  --color-warn: #CA8A04;
+  --color-danger: #DC2626;
+  --color-info: #2563EB;
+
+  /* Hazard */
+  --color-hazard-flammable: #C05621;
+  --color-hazard-toxic: #DC2626;
+  --color-hazard-corrosive: #6D28D9;
+  --color-hazard-oxidizer: #D97706;
+  --color-hazard-compressed: #2563EB;
+  --color-hazard-biohazard: #059669;
+  --color-hazard-radioactive: #D97706;
+
+  /* Fonts */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Body background */
+body {
+  background-color: #FAFBF8;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(45, 122, 79, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(212, 160, 60, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 90%, rgba(91, 164, 207, 0.03) 0%, transparent 50%);
+  color: #1A2E23;
+}
+
+/* Glass Card */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(0, 40, 20, 0.08);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 3px rgba(0, 40, 20, 0.04),
+    0 4px 16px rgba(0, 40, 20, 0.03);
+}
+
+.glass:hover {
+  border-color: rgba(45, 122, 79, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 6px rgba(0, 40, 20, 0.06),
+    0 8px 24px rgba(0, 40, 20, 0.05);
+}
+
+.glass-static {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(0, 40, 20, 0.08);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 1px 3px rgba(0, 40, 20, 0.04),
+    0 4px 16px rgba(0, 40, 20, 0.03);
+}
+
+/* Primary Button (was btn-brass) */
+.btn-brass,
+.btn-primary {
+  background: #2D7A4F;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(45, 122, 79, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-brass:hover,
+.btn-primary:hover {
+  background: #1B5E3A;
+  box-shadow: 0 2px 8px rgba(45, 122, 79, 0.35);
+}
+
+.btn-brass:active,
+.btn-primary:active {
+  background: #1B5E3A;
+  transform: translateY(1px);
+}
+
+/* Secondary Button (was btn-glass) */
+.btn-glass,
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #1A2E23;
+  border: 1px solid rgba(0, 40, 20, 0.10);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.btn-glass:hover,
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(45, 122, 79, 0.2);
+}
+
+/* Status badges */
+.badge-ok {
+  background: #DCFCE7;
+  color: #15803D;
+  border: 1px solid #BBF7D0;
+}
+.badge-warn {
+  background: #FEF9C3;
+  color: #A16207;
+  border: 1px solid #FDE68A;
+}
+.badge-danger {
+  background: #FEE2E2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+.badge-info {
+  background: #DBEAFE;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0, 40, 20, 0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 40, 20, 0.2); }
+
+/* Table */
+.glass-table th {
+  color: var(--color-secondary);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 40, 20, 0.06);
+  background: rgba(0, 40, 20, 0.02);
+}
+
+.glass-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 40, 20, 0.04);
+  color: #1A2E23;
+}
+
+.glass-table tr:hover td {
+  background: rgba(45, 122, 79, 0.03);
+}
+
+/* Leaf shimmer (replaces brass-shimmer) */
+@keyframes leaf-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.brass-shimmer,
+.leaf-shimmer {
+  color: #1B5E3A;
+  font-weight: 700;
+}
+
+/* Remove old brass decorators — redefine as no-ops */
+.brass-line {
+  height: 3px;
+  background: linear-gradient(90deg, #E8F5EC, #2D7A4F, #E8F5EC);
+  border-radius: 2px;
+}
+
+.brass-ring {
+  box-shadow: 0 0 0 2px rgba(45, 122, 79, 0.15), 0 0 12px rgba(45, 122, 79, 0.08);
+}

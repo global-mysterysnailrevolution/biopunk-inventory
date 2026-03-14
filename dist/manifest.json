@@ -1,0 +1,13 @@
+{
+  "name": "BioPunk IMS",
+  "short_name": "BioPunk",
+  "description": "Lab Inventory Management System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFBF8",
+  "theme_color": "#2D7A4F",
+  "icons": [
+    { "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml" },
+    { "src": "/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml" }
+  ]
+}
