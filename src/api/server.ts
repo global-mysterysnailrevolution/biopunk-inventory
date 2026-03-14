@@ -5,6 +5,7 @@
 
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
+import fastifyStatic from '@fastify/static';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +22,7 @@ import { importRoutes } from './routes/import.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const PORT = 3210;
+const PORT = parseInt(process.env.PORT || '3210', 10);
 const HOST = '0.0.0.0';
 
 async function main() {
@@ -79,10 +80,28 @@ async function main() {
 
   // Register CORS
   await app.register(cors, {
-    origin: ['http://localhost:5174', 'http://127.0.0.1:5174'],
+    origin: true,
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
     credentials: true,
   });
+
+  // Serve static frontend in production
+  const distPath = resolve(__dirname, '../../dist');
+  if (existsSync(distPath)) {
+    await app.register(fastifyStatic, {
+      root: distPath,
+      prefix: '/',
+      wildcard: false,
+    });
+    // SPA fallback: serve index.html for non-API routes
+    app.setNotFoundHandler((request, reply) => {
+      if (request.url.startsWith('/api/')) {
+        reply.status(404).send({ error: 'Not Found' });
+      } else {
+        reply.sendFile('index.html');
+      }
+    });
+  }
 
   // Health check
   app.get('/api/health', async () => ({
